@@ -13,6 +13,7 @@ from apps.requests.models import Request
 # User is required to test ownership and authentication.
 from apps.users.models import User
 
+
 # Allow this test to use the isolated test database.
 @pytest.mark.django_db
 def test_user_can_download_own_output(settings, tmp_path):
@@ -40,9 +41,7 @@ def test_user_can_download_own_output(settings, tmp_path):
     # Authenticate directly because JWT behavior is already tested separately.
     client.force_authenticate(user=user)
 
-    response = client.get(
-        f"/api/requests/{publication_request.id}/download/"
-    )
+    response = client.get(f"/api/requests/{publication_request.id}/download/")
 
     assert response.status_code == 200
 
@@ -52,6 +51,7 @@ def test_user_can_download_own_output(settings, tmp_path):
     # FileResponse streams the file instead of loading it all at once.
     downloaded_content = b"".join(response.streaming_content)
     assert downloaded_content == b"processed-xlsx-content"
+
 
 # Allow this test to use the isolated test database.
 @pytest.mark.django_db
@@ -75,11 +75,10 @@ def test_unauthenticated_user_cannot_download_output(settings, tmp_path):
 
     # This client has no authenticated user.
     client = APIClient()
-    response = client.get(
-        f"/api/requests/{publication_request.id}/download/"
-    )
+    response = client.get(f"/api/requests/{publication_request.id}/download/")
 
     assert response.status_code == 401
+
 
 # Allow this test to use the isolated test database.
 @pytest.mark.django_db
@@ -110,9 +109,7 @@ def test_user_cannot_download_another_users_output(settings, tmp_path):
 
     client.force_authenticate(user=other_user)
 
-    response = client.get(
-        f"/api/requests/{publication_request.id}/download/"
-    )
-    
+    response = client.get(f"/api/requests/{publication_request.id}/download/")
+
     # Return 404 instead of exposing that another user's Request exists.
     assert response.status_code == 404

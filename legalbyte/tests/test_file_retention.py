@@ -103,11 +103,10 @@ def test_cleanup_removes_expired_files_but_keeps_request_metadata(settings, tmp_
     client = APIClient()
     client.force_authenticate(user=user)
 
-    response = client.get(
-        f"/api/requests/{expired_request.id}/download/"
-    )
+    response = client.get(f"/api/requests/{expired_request.id}/download/")
 
     assert response.status_code == 404
+
 
 @pytest.mark.django_db
 def test_cleanup_handles_request_without_output_file(settings, tmp_path):

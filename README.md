@@ -1,5 +1,7 @@
 # LegalByte
 
+[![CI](https://github.com/stephanreitz/legalbyte-r/actions/workflows/ci.yml/badge.svg)](https://github.com/stephanreitz/legalbyte-r/actions/workflows/ci.yml)
+
 LegalByte is a legal automation platform designed to reduce repetitive and
 operational work in law firms through automation and data processing.
 
