@@ -1,6 +1,7 @@
 # Import the business rule that locates an exclusion criterion.
 from apps.requests.services import find_exclusion_criterion
 
+
 def test_finds_criterion_ignoring_case_and_accents():
 
     # The publication intentionally uses uppercase text without accents.
@@ -15,6 +16,7 @@ def test_finds_criterion_ignoring_case_and_accents():
     # Return the original criterion so it can be written to the output file.
     assert result == "Pregão eletrônico"
 
+
 def test_does_not_treat_solicitacao_as_licitacao():
     # "Solicitação" contais the character sequence "licitação",
     # but it must not trigger the exclusion criterion.
@@ -27,6 +29,7 @@ def test_does_not_treat_solicitacao_as_licitacao():
     # No exclusion should be found.
     assert result is None
 
+
 def test_finds_licitacao_as_independent_word():
     # "Licitação" appears as an independent word and must be detected.
     publication = "Foi publicaçãdo um aviso de licitação para contratação."
@@ -36,6 +39,7 @@ def test_finds_licitacao_as_independent_word():
     result = find_exclusion_criterion(publication, criteria)
 
     assert result == "Licitação"
+
 
 def test_returns_last_matching_criterion_when_criteria_overlap():
     # Both criteria match, but the later and more specific criterion
@@ -50,6 +54,7 @@ def test_returns_last_matching_criterion_when_criteria_overlap():
     result = find_exclusion_criterion(publication, criteria)
 
     assert result == "Comando do exército"
+
 
 def test_finds_licitacao_when_followed_by_text_without_separator():
 

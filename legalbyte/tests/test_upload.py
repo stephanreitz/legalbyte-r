@@ -1,23 +1,24 @@
+# BytesIO creates the XLSX inpout entirely in memory.
+from io import BytesIO
+
 # pytest provides the Django database marker used by this test.
 import pytest
 
 # SimpleUploadedFile creates an in-memory file without reading the local disk.
 from django.core.files.uploadedfile import SimpleUploadedFile
 
+# Workbook creates a valid XLSX file and load_workbook reads the result.
+from openpyxl import Workbook, load_workbook
+
 # APIClient simulates HTTP requests to the Django REST Framework API.
 from rest_framework.test import APIClient
-
-# A real user is required to obtain the JWT used by the upload request.
-from apps.users.models import User
 
 # The Request model lets the test confirm that rejected uploads are not saved.
 from apps.requests.models import Request
 
-# BytesIO creates the XLSX inpout entirely in memory.
-from io import BytesIO
+# A real user is required to obtain the JWT used by the upload request.
+from apps.users.models import User
 
-# Workbook creates a valid XLSX file and load_workbook reads the result.
-from openpyxl import Workbook, load_workbook
 
 # Allow this test to use pytest-django's isolated test database.
 @pytest.mark.django_db
@@ -48,21 +49,25 @@ def test_authenticated_user_can_upload_spreadsheet(settings, tmp_path):
     input_sheet = input_workbook.active
     input_sheet.title = "TRATADAS"
 
-    input_sheet.append([
-        "Nº do Processo",
-        "Data de Cadastro",
-        "Data de Disponibilização",
-        "Data de Publicação",
-        "Publicação",    
-    ])
+    input_sheet.append(
+        [
+            "Nº do Processo",
+            "Data de Cadastro",
+            "Data de Disponibilização",
+            "Data de Publicação",
+            "Publicação",
+        ]
+    )
 
-    input_sheet.append([
-        "0001",
-        "01/01/2026",
-        "02/01/2026",
-        "03/01/2026",
-        "Foi publicado um aviso de pregão eletrônico.",
-    ])    
+    input_sheet.append(
+        [
+            "0001",
+            "01/01/2026",
+            "02/01/2026",
+            "03/01/2026",
+            "Foi publicado um aviso de pregão eletrônico.",
+        ]
+    )
 
     # Serialize the workbook into binary XLSX content.
     input_content = BytesIO()
@@ -83,15 +88,12 @@ def test_authenticated_user_can_upload_spreadsheet(settings, tmp_path):
     criteria = [
         "Licitação",
         "Pregão eletrônico",
-]
+    ]
 
     # Send the file as multipart/form-data, the standard HTTP upload format.
     response = client.post(
         "/api/requests/",
-        {"input_file": spreadsheet,
-         "criteria": criteria,
-         "sheet_name": sheet_name
-         },
+        {"input_file": spreadsheet, "criteria": criteria, "sheet_name": sheet_name},
         format="multipart",
     )
 
@@ -108,9 +110,7 @@ def test_authenticated_user_can_upload_spreadsheet(settings, tmp_path):
     assert created_request.input_file.name == "uploads/planilha.xlsx"
 
     # Confirm that the file was physically saved by the configured storage.
-    assert created_request.input_file.storage.exists(
-        created_request.input_file.name
-    )
+    assert created_request.input_file.storage.exists(created_request.input_file.name)
 
     # Confirm that the stored file contains the uploaded bytes.
     with created_request.input_file.open("rb") as stored_file:
@@ -127,9 +127,7 @@ def test_authenticated_user_can_upload_spreadsheet(settings, tmp_path):
     assert created_request.output_file.name.endswith(".xlsx")
 
     # Confirm that the output was physically stored.
-    assert created_request.output_file.storage.exists(
-        created_request.output_file.name
-    )
+    assert created_request.output_file.storage.exists(created_request.output_file.name)
 
     # Open the generated output and verify its analysis.
     with created_request.output_file.open("rb") as stored_output:
@@ -148,6 +146,7 @@ def test_authenticated_user_can_upload_spreadsheet(settings, tmp_path):
     )
 
     output_workbook.close()
+
 
 # Allow the test to query the isolated test database.
 @pytest.mark.django_db
@@ -175,6 +174,7 @@ def test_unauthenticated_user_cannot_upload_spreadsheet():
 
     # A rejected request must not create a database record.
     assert Request.objects.count() == 0
+
 
 # Allow the test to create and query Requests in the isolated test database.
 @pytest.mark.django_db
@@ -215,9 +215,7 @@ def test_authenticated_user_can_list_only_their_requests():
         format="json",
     )
 
-    client.credentials(
-        HTTP_AUTHORIZATION=f"Bearer {login.data['access']}"
-    )
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {login.data['access']}")
 
     # Request the list of Requests belonging to the authenticated user.
     response = client.get("/api/requests/")

@@ -19,9 +19,7 @@ class Command(BaseCommand):
         # Requests created at or before this data hae expired files.
         retention_limit = timezone.now() - timedelta(days=3)
 
-        expired_requests = Request.objects.filter(
-            created_at__lte=retention_limit
-        )
+        expired_requests = Request.objects.filter(created_at__lte=retention_limit)
 
         deleted_file_count = 0
 
@@ -47,11 +45,5 @@ class Command(BaseCommand):
                     deleted_file_count += 1
 
         self.stdout.write(
-            self.style.SUCCESS(
-                f"Deleted {deleted_file_count} expired file(s)."
-            )
+            self.style.SUCCESS(f"Deleted {deleted_file_count} expired file(s).")
         )
-
-        
-
-

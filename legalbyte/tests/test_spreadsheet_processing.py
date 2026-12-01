@@ -7,6 +7,7 @@ from openpyxl import Workbook, load_workbook
 # Import the spreadsheet processing service that will be implemented.
 from apps.requests.services import process_publications_spreadsheet
 
+
 def test_processes_treated_sheet_and_adds_analysis_columns():
 
     # Create an input workbook entirely in memory.
@@ -17,31 +18,37 @@ def test_processes_treated_sheet_and_adds_analysis_columns():
     input_sheet.title = "PUBLICAÇÕES"
 
     # Add the columns expected in the input spreadsheet.
-    input_sheet.append([
-        "Nº do Processo",
-        "Data de Cadastro",
-        "Data de Disponibilização",
-        "Data de Publicação",
-        "Publicação",
-    ])
+    input_sheet.append(
+        [
+            "Nº do Processo",
+            "Data de Cadastro",
+            "Data de Disponibilização",
+            "Data de Publicação",
+            "Publicação",
+        ]
+    )
 
     # This row contains only "solicitação" and must remain relevant.
-    input_sheet.append([
-        "0001",
-        "01/01/2026",
-        "02/01/2026",
-        "03/01/2026",
-        "O advogado apresentou uma solicitação ao juízo.",
-    ])
+    input_sheet.append(
+        [
+            "0001",
+            "01/01/2026",
+            "02/01/2026",
+            "03/01/2026",
+            "O advogado apresentou uma solicitação ao juízo.",
+        ]
+    )
 
     # This row contains an exclusion criterion.
-    input_sheet.append([
-        "0002",
-        "01/01/2026",
-        "02/01/2026",
-        "03/01/2026",
-        "Foi publicado um aviso de PREGAO ELETRONICO.",
-    ])
+    input_sheet.append(
+        [
+            "0002",
+            "01/01/2026",
+            "02/01/2026",
+            "03/01/2026",
+            "Foi publicado um aviso de PREGAO ELETRONICO.",
+        ]
+    )
 
     # Save the input workbook into an in-memory binary file.
     input_file = BytesIO()
@@ -79,12 +86,13 @@ def test_processes_treated_sheet_and_adds_analysis_columns():
 
     # "Solicitação" alone must not trigger the "Licitação" criterion.
     assert rows[1][-2:] == ("OK", None)
-    
+
     # The matching criterion must mark the publication for exclusion.
     assert rows[2][-2:] == (
         "Desconsiderar publicação",
         "Pregão eletrônico",
     )
+
 
 def test_marks_row_without_publication_as_ok():
     # Create a workbook with a row whose publication is empty.
@@ -92,15 +100,19 @@ def test_marks_row_without_publication_as_ok():
     input_sheet = input_workbook.active
     input_sheet.title = "PUBLICAÇÕES"
 
-    input_sheet.append([
-        "Nº do Processo",
-        "Publicação",
-    ])
+    input_sheet.append(
+        [
+            "Nº do Processo",
+            "Publicação",
+        ]
+    )
 
-    input_sheet.append([
-        "0001",
-        None,
-    ])
+    input_sheet.append(
+        [
+            "0001",
+            None,
+        ]
+    )
 
     input_file = BytesIO()
     input_workbook.save(input_file)

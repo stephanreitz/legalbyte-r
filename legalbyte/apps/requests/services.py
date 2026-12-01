@@ -7,11 +7,11 @@ import unicodedata
 # BytesIO represents a binary file stored in memory.
 from io import BytesIO
 
-# Workbook creates XLSX files and load_workbook reads them.
-from openpyxl import Workbook, load_workbook
-
 # BadZipFile is raised when the uploaded content is not a valid XLSX archive.
 from zipfile import BadZipFile
+
+# Workbook creates XLSX files and load_workbook reads them.
+from openpyxl import Workbook, load_workbook
 
 # InvalidFileException is raised for unsupported spreadsheet formats.
 from openpyxl.utils.exceptions import InvalidFileException
@@ -24,9 +24,7 @@ def normalize_text(value):
 
     # Remove the separated accent characters.
     without_accents = "".join(
-        character
-        for character in normalized
-        if not unicodedata.combining(character)
+        character for character in normalized if not unicodedata.combining(character)
     )
 
     # Replace punctuation and special characters with spaces.
@@ -39,6 +37,7 @@ def normalize_text(value):
     # Convert to lowercase and collapse repeated whitespace.
     return " ".join(without_special_characters.casefold().split())
 
+
 def find_exclusion_criterion(publication, criteria):
 
     # Normalize the publication once before comparing all criteria.
@@ -49,13 +48,11 @@ def find_exclusion_criterion(publication, criteria):
 
     # Check every criterion in the order received from the frontend.
     for criterion in criteria:
-
         normalized_criterion = normalize_text(criterion)
 
         # "Solicitação" contains the sequence "licitação", so compare how many
         # times each normalized term appears in the publication.
         if normalized_criterion == "licitacao":
-
             licitacao_count = normalized_publication.count("licitacao")
             solicitacao_count = normalized_publication.count("solicitacao")
 
@@ -63,7 +60,7 @@ def find_exclusion_criterion(publication, criteria):
             # exists outside the word "solicitação".
             if licitacao_count > solicitacao_count:
                 matched_criterion = criterion
-                
+
             # Do not apply the generic substring rule to this criterion.
             continue
 
@@ -73,6 +70,7 @@ def find_exclusion_criterion(publication, criteria):
 
     # Return the last matching criterion, or None when nothing matched.
     return matched_criterion
+
 
 def process_publications_spreadsheet(input_file, criteria, sheet_name):
 
@@ -96,10 +94,7 @@ def process_publications_spreadsheet(input_file, criteria, sheet_name):
     input_sheet = input_workbook[sheet_name]
 
     # Read the input column names from the first row.
-    input_headers = [
-        cell.value
-        for cell in input_sheet[1]
-    ]
+    input_headers = [cell.value for cell in input_sheet[1]]
 
     # The processing rule requires a "Publicações" column
     if "Publicação" not in input_headers:
@@ -107,7 +102,6 @@ def process_publications_spreadsheet(input_file, criteria, sheet_name):
         raise InvalidSpreadsheetError(
             f'The "{sheet_name}" sheet must contain a "Publicação" column.'
         )
-    
 
     # Locate the Publicação column without relying on a fixed position.
     publication_index = input_headers.index("Publicação")
@@ -130,9 +124,7 @@ def process_publications_spreadsheet(input_file, criteria, sheet_name):
         min_row=2,
         values_only=True,
     ):
-        
         publication = row[publication_index]
-
 
         # An empty publication has no exclusion criterion and remains relevant.
         if publication is None:
@@ -172,6 +164,6 @@ def process_publications_spreadsheet(input_file, criteria, sheet_name):
 
     return output_file
 
+
 class InvalidSpreadsheetError(ValueError):
     """Raised when an input spreadsheet does not follow the required contract."""
-

@@ -4,10 +4,10 @@ from django.conf import settings
 # models provides Django's model and database field classes.
 from django.db import models
 
+
 # This model describes the desired structure of the requests_request table.
 # The table is created only after migrations are generated and applied.
 class Request(models.Model):
-
     # Store which user owns the request. CASCADE removes the user's requests
     # if that user is deleted.
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
@@ -22,10 +22,7 @@ class Request(models.Model):
 
     # Store the worksheet selected by the frontend.
     # Existing Requests used the legacy TRATADAS sheet.
-    sheet_name = models.CharField(
-        max_length=31,
-        default="TRATADAS"
-    )
+    sheet_name = models.CharField(max_length=31, default="TRATADAS")
 
     # Store the generated spreadsheet under MEDIA_ROOT/outputs/.
     # Existing Requests have an empty path because they have no output.

@@ -1,10 +1,12 @@
 import pytest
 from rest_framework.test import APIClient
+
 from apps.users.models import User
+
 
 @pytest.mark.django_db
 def test_user_can_login_with_email_and_password():
-    
+
     User.objects.create_user(
         email="user@example.com",
         password="secret123",
@@ -20,7 +22,6 @@ def test_user_can_login_with_email_and_password():
         },
         format="json",
     )
-
 
     assert response.status_code == 200
     assert "access" in response.data
@@ -54,9 +55,14 @@ def test_login_requires_email_and_password():
 
     client = APIClient()
 
-    response = client.post("/api/token/", {}, format="json",)
+    response = client.post(
+        "/api/token/",
+        {},
+        format="json",
+    )
 
     assert response.status_code == 400
+
 
 @pytest.mark.django_db
 def test_user_can_refresh_access_token():
@@ -65,7 +71,6 @@ def test_user_can_refresh_access_token():
         email="user@example.com",
         password="secret123",
     )
-
 
     client = APIClient()
 
