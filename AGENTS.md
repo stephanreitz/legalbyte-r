@@ -138,6 +138,10 @@ The Sprint is complete only after its Pull Request passes the required checks an
 
 The agent must explicitly remind and guide the user through the final Sprint commit, push, Pull Request, and merge.
 
+Before starting the next Sprint, review `docs/ignore/commands.md`. Add the
+important commands used during the completed Sprint and verify that each
+heading clearly explains what the command does and why it is useful.
+
 Avoid implementing functionality or infrastructure before it is needed.
 
 When requirements change, prefer updating the existing implementation and documentation rather than introducing parallel solutions.
