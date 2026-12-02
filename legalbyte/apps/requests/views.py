@@ -7,8 +7,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 # FileResponse streams a file as an HTTP response.
 from django.http import FileResponse, Http404
 
-# get_object_or_404 returns a resource os an HTTP 404 response.
-from django.shortcuts import get_object_or_404
+# get_object_or_404 returns a resource or an HTTP 404 response; redirect sends the browser elsewhere.
+from django.shortcuts import get_object_or_404, redirect
 
 # TemplateView renders a template with optional extra context.
 from django.views.generic import TemplateView
@@ -114,3 +114,14 @@ DEFAULT_CRITERIA = [
 class PublicationFilterView(LoginRequiredMixin, TemplateView):
     template_name = "publications/filter.html"
     extra_context = {"default_criteria": DEFAULT_CRITERIA}
+
+    # TemplateView handles GET; this method handles the submitted form.
+    def post(self, request):
+        create_processed_request(
+            user=request.user,
+            input_file=request.FILES["input_file"],
+            criteria=request.POST.getlist("criteria"),
+            sheet_name=request.POST["sheet_name"],
+        )
+        # POST/Redirect/GET prevents a page refresh from processing the file again.
+        return redirect("/requests/")
