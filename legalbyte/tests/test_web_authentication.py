@@ -40,3 +40,21 @@ def test_logout_ends_session_and_redirects_to_login(client):
 
     # Django stores the authenticated user id in the session.
     assert "_auth_user_id" not in client.session
+
+
+# Allow this test to use the isolated test database.
+@pytest.mark.django_db
+def test_login_redirects_to_dashboard(client):
+    User.objects.create_user(
+        email="user@example.com",
+        password="secret123",
+    )
+
+    # Submit the login form with valid credentials.
+    response = client.post(
+        "/login/",
+        {"username": "user@example.com", "password": "secret123"},
+    )
+
+    assert response.status_code == 302
+    assert response.url == "/"
