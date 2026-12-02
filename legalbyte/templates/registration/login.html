@@ -1,33 +1,65 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Entrar | LegalByte</title>
-  </head>
-  <body>
-    <main>
-      <h1>Entrar</h1>
-
-      {% if form.errors %}
-      <p>E-mail ou senha inválidos.</p>
-      {% endif %}
-
-      <form method="post">
-        {% csrf_token%}
-
-        <div>
-          <label for="{{ form.username.id_for_label }}">E-mail</label>
-          {{ form.username}}
+{% extends "base.html" %} {% load static %} {% block title %}Entrar |
+LegalByte{% endblock %} {% block content %}
+<section class="hero is-fullheight has-background-link">
+  <div class="hero-body">
+    <div class="container">
+      <div class="columns is-centered is-vcentered">
+        <div class="column is-half">
+          <img src="{% static 'img/logo-full.svg' %}" alt="LegalByte" />
         </div>
 
-        <div>
-          <label for="{{ form.password.id_for_label }}">Senha</label>
-          {{ form.password}}
-        </div>
+        <div class="column is-narrow">
+          <div class="box">
+            <form method="post">
+              {% csrf_token %}
 
-        <button type="submit">Entrar</button>
-      </form>
-    </main>
-  </body>
-</html>
+              <div class="field">
+                <label class="label" for="id_username">E-mail</label>
+                <div class="control">
+                  <input
+                    class="input{% if form.errors %} is-danger{% endif %}"
+                    type="email"
+                    name="username"
+                    id="id_username"
+                    value="{{ form.username.value|default_if_none:'' }}"
+                    placeholder="Seu e-mail"
+                    autocomplete="email"
+                    autofocus
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="id_password">Senha</label>
+                <div class="control">
+                  <input
+                    class="input{% if form.errors %} is-danger{% endif %}"
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    placeholder="Sua senha"
+                    autocomplete="current-password"
+                    required
+                  />
+                </div>
+                {% if form.errors %}
+                <p class="help is-danger">E-mail ou senha inválidos.</p>
+                {% endif %}
+              </div>
+
+              <div class="field">
+                <div class="control">
+                  <button class="button is-primary is-fullwidth" type="submit">
+                    Entrar
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
