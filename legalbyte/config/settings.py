@@ -143,6 +143,9 @@ LOGIN_URL = "login"
 # Send users back to the login page after the session ends.
 LOGOUT_REDIRECT_URL = "login"
 
+# Send users to the dashboard after login when no "next" page was requested.
+LOGIN_REDIRECT_URL = "dashboard"
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
