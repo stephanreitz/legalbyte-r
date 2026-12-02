@@ -28,6 +28,9 @@ from django.urls import include, path
 from django.views.generic import TemplateView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+# PublicationFilterView renders the browser form for the publication filter.
+from apps.requests.views import PublicationFilterView
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/users/", include("apps.users.urls")),
@@ -46,4 +49,5 @@ urlpatterns = [
         login_required(TemplateView.as_view(template_name="dashboard.html")),
         name="dashboard",
     ),
+    path("publications/", PublicationFilterView.as_view(), name="publication-filter"),
 ]

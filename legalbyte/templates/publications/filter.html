@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Filtro de Publicações | LegalByte{% endblock %}
+
+{% block content %}
+{% include "partials/navbar.html" %}
+
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-half">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <nav class="panel is-link">
+            <p class="panel-heading">Filtro de Publicações</p>
+
+            <div class="panel-block">
+              <div class="field is-flex-grow-1">
+                <label class="label" for="id_input_file">Planilha</label>
+                <div class="control">
+                  <input
+                    type="file"
+                    name="input_file"
+                    id="id_input_file"
+                    accept=".xlsx"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-block">
+              <div class="field is-flex-grow-1">
+                <label class="label" for="id_sheet_name">Aba da planilha</label>
+                <div class="control">
+                  <input
+                    class="input"
+                    type="text"
+                    name="sheet_name"
+                    id="id_sheet_name"
+                    value="TRATADAS"
+                    maxlength="31"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            {% for criterion in default_criteria %}
+            <label class="panel-block">
+              <input
+                type="checkbox"
+                name="criteria"
+                value="{{ criterion }}"
+                checked
+              />
+              {{ criterion }}
+            </label>
+            {% endfor %}
+
+            <div class="panel-block">
+              <button class="button is-primary is-fullwidth" type="submit">
+                Enviar
+              </button>
+            </div>
+          </nav>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
