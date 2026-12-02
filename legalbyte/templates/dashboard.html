@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% load static %} {% block title %}Início |
+LegalByte{% endblock %} {% block content %}
+<nav class="navbar is-link" aria-label="Navegação principal">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="{% url 'dashboard' %}">
+      <img src="{% static 'img/lettering.svg' %}" alt="LegalByte" width="100" />
+    </a>
+  </div>
+
+  <div class="navbar-end">
+    <div class="navbar-item">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="button" type="submit">Sair</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h1 class="title">Bem vindo</h1>
+  </div>
+</section>
+{% endblock %}
