@@ -1,4 +1,3 @@
-
 def test_login_page_displays_authentication_form(client):
     # Request the browser login page.
     respose = client.get("/login/")
@@ -11,5 +10,5 @@ def test_login_page_displays_authentication_form(client):
     assert 'name="username"' in content
     assert 'name="password"' in content
 
-    # Every form that changes server state must contain CSR protection.
-    assert 'name="csrfmiddlewaretoken' in content
+    # Every form that changes server state must contain CSRF protection.
+    assert 'name="csrfmiddlewaretoken"' in content
