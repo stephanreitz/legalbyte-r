@@ -25,3 +25,6 @@ SENHAS*
 
 # Private documentation
 /docs/ignore/
+
+# Local legacy reference (not published)
+/legado_legalbyte
