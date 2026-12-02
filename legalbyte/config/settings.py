@@ -137,6 +137,9 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
+# Send anonymous users to the login page when a page requires authentication.
+LOGIN_URL = "login"
+
 # Send users back to the login page after the session ends.
 LOGOUT_REDIRECT_URL = "login"
 

@@ -19,7 +19,13 @@ from django.contrib import admin
 
 # auth_views provides Django's built-in session login and logout views.
 from django.contrib.auth import views as auth_views
+
+# login_required redirects anonymous users to LOGIN_URL.
+from django.contrib.auth.decorators import login_required
 from django.urls import include, path
+
+# TemplateView renders a template without custom view code.
+from django.views.generic import TemplateView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
@@ -35,4 +41,9 @@ urlpatterns = [
         name="login",
     ),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path(
+        "",
+        login_required(TemplateView.as_view(template_name="dashboard.html")),
+        name="dashboard",
+    ),
 ]
