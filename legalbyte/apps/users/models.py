@@ -14,6 +14,14 @@ class UserManager(UserManager):
 
         return user
 
+    def create_superuser(self, email, password=None, **extra_fields):
+
+        # Superusers can access the admin and have every permission.
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+
+        return self.create_user(email, password, **extra_fields)
+
 
 class User(AbstractUser):
     username = None
